@@ -1,33 +1,35 @@
-# BFMC - Brain Project
+# Horizon Chasers – BFMC 2027
 
-The project contains all the provided code for the RPi, more precisely:
-- Firmware for communicating with the Nucleo and control the robot movements (Speed with constant current consumption, speed with constant speed, braking, moving and steering);
-- Firmware for gathering data from the sensors (IMU and Camera);
-- API's for communicating with the environmental servers at Bosch location;
-- Simulated servers for the API's.
+Fork of the official Bosch Brain code, with our additions. Reports, plan and
+architecture are in `docs/`; the Nucleo firmware is in
+[Horizon-Embedded_Platform-2027](https://github.com/HorizonBFMC/Horizon-Embedded_Platform-2027).
 
-## LocSys API key
+## Reports
 
-`setup.cmd` automatically copies `.env.example` to `.env` if `.env` does not
-already exist, preserving any existing configuration. To create it manually:
+| Report | Deadline | Document | Video |
+|---|---|---|---|
+| Report 1 | 21 Dec 2026 | [Raport December.pdf](<docs/project status/project status 1/Raport December.pdf>) | [progress-video-1.txt](<docs/project status/project status 1/progress-video-1.txt>) |
 
-```sh
-cp .env.example .env
-```
+## Where things are
 
-In `.env`, replace `YOUR_API_KEY` in `TRAFFIC_DEVICE_TOKEN=...` with your LocSys API key.
+| What | Where |
+|---|---|
+| Project plan | [docs/monitoring/project-plan.md](docs/monitoring/project-plan.md) |
+| Architecture | [docs/monitoring/Architecture.md](docs/monitoring/Architecture.md) |
+| DataLogger (IMU, speed, commands → CSV) | `src/analytics/DataLogger/`, started from `main.py` |
+| Log files on the car | `runtime/temp/datalogs/<YYYYmmdd_HHMMSS>/imu.csv, speed.csv, commands.csv` |
+| Download logs from the dashboard | Settings → Data Logs (`src/dashboard/components/datalogs.py`) |
+| Plots from the logs | `tools/analyze_logs.py` |
+| Calibration plots and logs | `calibration/data_calibration/FirstCalibration/`, `SecondCalibration/` |
 
-## Develop on PC with Docker
+## Sprint 1 (26 Nov – 20 Dec 2026), as in Report 1
 
-Use Docker to start the Brain and dashboard in development mode on your PC:
+| Activity | Result | Evidence in this repo |
+|---|---|---|
+| Brain + dashboard on the car, manual driving | done | video (Report 1) |
+| First calibration (16 Dec) | offset 3.37°, limits −14.8° / +18.9° | `calibration/data_calibration/FirstCalibration/` |
+| Mechanical alignment + second calibration (20 Dec) | offset 1.28°, limits −14.2° / +16.4° | `calibration/data_calibration/SecondCalibration/` |
+| DataLogger + log download from the dashboard | written, validation ongoing | `src/analytics/DataLogger/`, `datalogs.py` |
+| Architecture, project plan, repository | done | `docs/monitoring/` |
 
-```sh
-docker compose up --build
-```
-
-Open the dashboard at [http://localhost:4200](http://localhost:4200). Press `Ctrl+C` to stop, or run `docker compose down`.
-
-The Brain container automatically starts with `--dev`, as set in the Dockerfile. To disable dev mode, remove `--dev` from the Dockerfile's `CMD` and rebuild with `docker compose up --build`.
-
-## The documentation is available in more details here:
-[Documentation](https://bosch-future-mobility-challenge-documentation.readthedocs-hosted.com/)
+| Before last calibration we accidentally disconected IMU that why Graph is missing.
