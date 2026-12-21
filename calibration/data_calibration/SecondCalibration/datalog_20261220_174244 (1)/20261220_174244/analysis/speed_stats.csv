@@ -1,0 +1,3 @@
+,count,mean,std,min,max
+current_speed,50.0,-94.0,139.1079,-500.0,0.0
+current_steer,49.0,0.0,0.0,0.0,0.0
