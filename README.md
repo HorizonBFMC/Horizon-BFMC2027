@@ -31,3 +31,5 @@ architecture are in `docs/`; the Nucleo firmware is in
 | Mechanical alignment + second calibration (20 Dec) | offset 1.28°, limits −14.2° / +16.4° | `calibration/data_calibration/SecondCalibration/` |
 | DataLogger + log download from the dashboard | written, validation ongoing | `src/analytics/DataLogger/`, `datalogs.py` |
 | Architecture, project plan, repository | done | `docs/monitoring/` |
+
+| Before last calibration we accidentally disconected IMU that why Graph is missing.
